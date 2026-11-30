@@ -10,6 +10,10 @@ Implementación probada en LG 50UQ8050PSB, webOS 7.6.0 / webOS 22, firmware 04.6
 
 Se publica el código, las modificaciones reproducibles, las pruebas y la documentación. Se excluyen claves, credenciales, registros privados, ajustes de red, cuentas, respaldos completos, binarios y copias completas del firmware de LG. Los originales necesarios para reconstruir la interfaz deben obtenerse legalmente del propio dispositivo.
 
+## Trabajo pausado: DualSense / Gamepad Mapper
+
+El avance de Gamepad Mapper está archivado en [experiments/gamepad-mapper](experiments/gamepad-mapper/README.md), sin integrarlo al Home ni al arranque. El 30 de noviembre de 2026, a petición del propietario, se retiraron de la TV la app, su servicio y su motor. Hotaru y el emparejamiento del DualSense se conservaron. La navegación con DS5 no quedó operativa; el archivo conserva fuentes, pruebas y el bloqueo real para una posible continuación, no una versión final.
+
 ## Funciones
 
 - El mismo Home nativo, sin anuncios/categorías ni un dashboard alternativo.

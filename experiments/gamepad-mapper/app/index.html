@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hHgdJ4QUfi/rxfqOfwLWTBEPWOWJ/e4ptwkIxcaKQFY='; style-src 'sha256-ngYlek1e1DETGQvuPB9jpqhvzC04rYkux1vwQ0xiQ+Y='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Gamepad Mapper for webOS · Preferencias</title><style>
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+html,body { height:100%; margin:0 }
+body { background:#101b21; color:#eff5f5; font:28px/1.4 "LG Smart UI",Arial,Helvetica,sans-serif }
+main { height:100%; max-width:1920px; margin:auto; padding:4.5vh 5.5vw 3.6vh; display:flex; flex-direction:column }
+header,.brand,nav,.toolbar,footer,.recheck,.row { display:flex; align-items:center }
+header { justify-content:space-between; margin-bottom:2.8vh }
+.brand img { margin-right:18px; width:66px; height:66px }
+.wordmark { font-weight:700; font-size:35px; letter-spacing:-.02em }
+.profile { color:#c7dbe0; border:1px solid #526870; padding:8px 20px; border-radius:999px; font-size:23px }
+nav { border-bottom:2px solid #3a4f56; padding:6px 6px 14px; margin:0 -6px }
+button,input { font:inherit; color:inherit; border-radius:10px }
+button { background:#22343d; border:2px solid #59737d; padding:12px 24px; cursor:pointer; text-align:left }
+nav button { background:transparent; color:#c5d7db; border-color:transparent; margin-right:14px }
+nav button[aria-current=page] { color:#e0fcff; background:#29444d; border-color:#678991 }
+button:disabled { color:#a7bbc1; cursor:default }
+button:not(:disabled):focus,input:focus { outline:4px solid #a7f4fa; outline-offset:4px; background:#294b57; color:white }
+.view { overflow:auto; flex:1; min-height:0; padding:2.5vh 9px 20px; margin:0 -9px }
+.eyebrow,.small-label { color:#a2dce1; font-size:22px; font-weight:700; letter-spacing:.04em; margin:0 0 8px }
+h1 { font-size:66px; line-height:1.12; margin:0 0 12px; letter-spacing:-.035em }
+h2 { font-size:34px; line-height:1.18; margin:0 0 14px }
+p { margin:0 }.intro,.hint,.motor,#toggle-action,.scope>p,footer { color:#c1d2d6 }
+.intro { margin:0 0 3.5vh; font-size:30px; max-width:54em }
+.columns { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); column-gap:4vw; align-items:stretch }
+.setting { padding:30px 36px; background:#20343d; border-radius:14px }
+#toggle { min-width:80%; padding:18px 24px; font-size:38px; font-weight:700; margin:9px 0 18px; display:inline-flex; align-items:center }
+#toggle[aria-checked]::before { content:''; width:70px; height:38px; border:2px solid #9aafb6; border-radius:24px; margin-right:18px; background:radial-gradient(circle at 18px center,#edf5f6 0 12px,transparent 13px),#44555c }
+#toggle[aria-checked=true]::before { background:radial-gradient(circle at 48px center,#152e34 0 12px,transparent 13px),#9de5e6; border-color:#9de5e6 }
+#toggle-action,.motor,.hint { font-size:24px }
+.scope { padding:24px 0; max-width:28em }.scope .small-label { margin:20px 0 2px;color:#a2dce1 }
+#scope-summary { color:#f3f8f8; overflow-wrap:anywhere }
+.recheck { margin:3.2vh 0 4px }.recheck button { flex:none }.motor { margin-left:28px; max-width:38em }
+footer { border-top:2px solid #374a52; padding-top:16px; justify-content:space-between; font-size:22px; flex:none }
+footer .keys { text-align:right; margin-left:32px; white-space:nowrap; color:#afc3c9 }
+.toolbar { margin:14px 0; flex-wrap:wrap }.toolbar button { margin:4px 18px 4px 0 }.hint { margin:14px 0 }
+.row { width:100%; justify-content:space-between; padding:17px 24px; margin:12px 0; min-height:68px }
+.name { min-width:0; overflow-wrap:anywhere; font-weight:700 }.subline { display:block; color:#c1d2d6; line-height:1.35; font-size:22px; font-weight:normal }
+.badge { flex:none; margin-left:20px; font-size:25px; color:#c9e4e6 }.row[aria-pressed=true] .badge { color:#f2d7a5 }
+#shade { position:fixed; top:0;left:0;bottom:0;right:0; background:rgba(5,12,16,.89); display:flex; align-items:center; justify-content:center; padding:5vh 5vw }
+#dialog { width:80%; max-width:1150px; max-height:87vh; display:flex; flex-direction:column; background:#20343e; border:2px solid #647f89; border-radius:14px; padding:28px 36px }
+#dialog h2 { font-size:42px }#dialog-body { overflow:auto; min-height:0; padding:9px }#dialog-body p { margin:0 0 18px }#dialog button { margin:7px 14px 7px 0 }
+.choice { width:100% }.choice[aria-pressed=true]::before {content:'✓ ';color:#b7f1da}
+label {display:block}input {display:block;width:100%;background:#111f26;border:2px solid #839ca4;padding:14px;margin:10px 0 16px}.warning {color:#ffd5a2;font-size:22px}
+@media(max-height:800px),(max-width:1400px) { body{font-size:22px} main{padding:3.8vh 5vw 3vh}.brand img{width:48px;height:48px}.wordmark{font-size:28px}.profile,.eyebrow,.small-label,footer{font-size:18px} nav{padding-bottom:10px}button{padding:9px 18px}h1{font-size:48px}h2{font-size:27px}.intro{font-size:23px;margin-bottom:2.8vh}.setting{padding:21px 24px}.scope{padding:15px 0}.scope .small-label{margin-top:12px}#toggle{font-size:29px;padding:12px 18px;margin:6px 0 14px}#toggle-action,.motor,.hint,.subline{font-size:19px}.badge{font-size:21px}.row{min-height:55px;padding:13px 18px}.recheck{margin-top:2.5vh}footer{padding-top:12px} }
+</style></head>
+<body><main><header><div class="brand"><img srcset="data:image/png;base64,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 1x" alt="" width="62" height="62"><div><div class="wordmark">Gamepad Mapper for webOS</div></div></div><div class="profile">Perfil: DualSense</div></header>
+<nav aria-label="Secciones"><button id="nav-general" data-tab="general" aria-current="page">General</button><button id="nav-apps" data-tab="apps">Aplicaciones</button><button id="nav-buttons" data-tab="buttons">Botones</button></nav>
+<div class="view" id="view">
+<section id="p-general"><p class="eyebrow">Ajuste principal</p><h1>Usar el DualSense en la TV</h1><p class="intro">Elige si quieres usar la cruceta y los botones para moverte por los menús del televisor.</p>
+<div class="columns"><div class="setting"><h2 id="toggle-name">Navegación con el mando</h2><button id="toggle" aria-labelledby="toggle-name toggle" aria-describedby="toggle-action" disabled>Leyendo…</button><p id="toggle-action">Espera mientras se lee el ajuste de la TV.</p></div>
+<div class="scope"><h2>Dónde se aplica</h2><p>En todas tus aplicaciones, también en las que instales después.</p><p class="small-label">Con sus propios controles</p><p id="scope-summary">Leyendo las excepciones…</p></div></div>
+<div class="recheck"><button id="reload">Volver a comprobar</button><p class="motor">Esta pantalla muestra el ajuste guardado. No comprueba si el mando responde.</p></div></section>
+<section id="p-apps" hidden><p class="eyebrow">Uso por aplicación</p><h1>Aplicaciones</h1><p class="intro">Elige dónde conservar los controles del juego en lugar de navegar por la TV.</p>
+<div class="toolbar"><button id="inventory">Actualizar lista</button><button id="manual" disabled>Añadir por ID…</button></div><p id="catalog-state" class="hint">Lista sin consultar.</p><div id="catalog"></div></section>
+<section id="p-buttons" hidden><p class="eyebrow">Perfil DualSense</p><h1>Botones</h1><p class="intro">La cruceta sirve para moverte por los menús. Elige un botón para cambiar su acción.</p>
+<div id="slots"></div><div class="toolbar"><button id="advanced" aria-expanded="false" aria-controls="extra-slots">Mostrar otros botones</button><button id="guide">Ayuda con los botones</button></div>
+<div id="extra-slots" hidden><p class="hint">Estos botones no están identificados. Cambia uno solo si conoces su número.</p><div id="extra-list"></div></div></section>
+</div>
+<footer><span id="status" role="status" aria-live="polite">Leyendo el ajuste de la TV…</span><span class="keys">Flechas para moverte &nbsp; · &nbsp; OK para elegir &nbsp; · &nbsp; Atrás para volver</span></footer>
+</main><div id="shade" hidden><section role="dialog" aria-modal="true" aria-labelledby="dialog-title" id="dialog"><p class="eyebrow">GAMEPAD MAPPER</p><h2 id="dialog-title"></h2><div id="dialog-body"></div></section></div>
+<script>
+(function () {
+  'use strict';
+  const labels = {'':'Sin asignar', UP:'Arriba', DOWN:'Abajo', LEFT:'Izquierda', RIGHT:'Derecha', OK:'Aceptar', BACK:'Atrás', HOME:'Inicio', SETTINGS:'Ajustes', INPUT:'Entradas', VOLUP:'Subir volumen', VOLDOWN:'Bajar volumen', MUTE:'Silencio', CHUP:'Canal siguiente', CHDOWN:'Canal anterior', PLAYPAUSE:'Reproducir o pausar', PREVIOUS:'Pista anterior', NEXT:'Pista siguiente', GUIDE:'Guía de TV', RED:'Rojo', GREEN:'Verde', YELLOW:'Amarillo', BLUE:'Azul'};
+  for (let i = 0; i < 10; i++) labels['DIGIT' + i] = 'Dígito ' + i;
+  const own = (obj,k) => Object.prototype.hasOwnProperty.call(obj,k);
+  const record = obj => !!obj && typeof obj === 'object' && !Array.isArray(obj);
+  function validID(id) { return typeof id === 'string' && id.length >= 2 && id.length <= 128 && /^[a-z0-9]/.test(id) && !/[^a-z0-9.-]/.test(id); }
+  const manualID = validID;
+  function catalogue(apps, excluded) {
+    const byId = new Map();
+    apps.forEach(a => {
+      if (!record(a) || !validID(a.id) || byId.has(a.id)) return;
+      byId.set(a.id, {id:a.id, title:typeof a.title === 'string' && a.title.length ? a.title.slice(0,100) : a.id, installed:true});
+    });
+    excluded.forEach(id => { if (!byId.has(id)) byId.set(id,{id:id,title:id === 'com.renjfk.hotaru' ? 'Hotaru' : id,installed:false}); });
+    const exceptions=new Set(excluded);
+    return Array.from(byId.values()).sort((a,b) => Number(exceptions.has(b.id))-Number(exceptions.has(a.id)) || a.title.localeCompare(b.title,'es') || a.id.localeCompare(b.id));
+  }
+  function parsePolicy(r) {
+    if (!record(r) || r.returnValue !== true || typeof r.enabled !== 'boolean' || !Array.isArray(r.excluded) || r.excluded.length > 256 ||
+        !r.excluded.every(validID) || new Set(r.excluded).size !== r.excluded.length || !record(r.bindings)) throw Error('Política no válida');
+    const bindings={}; Object.keys(r.bindings).forEach(k => {
+      const n=Number(k), a=r.bindings[k];
+      if (String(n)!==k || !Number.isInteger(n) || n<304 || n>317 || typeof a!=='string' || !a || !own(labels,a)) throw Error('Asignación no válida');
+      bindings[k]=a;
+    });
+    return {enabled:r.enabled,excluded:r.excluded.slice().sort(),bindings:bindings};
+  }
+  const routes={read:'luna://org.homebrew.gamepadmapper.service/getPolicy',save:'luna://org.homebrew.gamepadmapper.service/setPolicy',apps:'luna://com.webos.applicationManager/listApps',points:'luna://com.webos.applicationManager/listLaunchPoints'};
+  function transport(w) {
+    const active=new Set(); // Hold the native object until it has answered or timed out.
+    return (key,payload) => new Promise((resolve,reject) => {
+      if (!own(routes,key)) {reject(Error('Consulta desconocida'));return;}
+      let bridge, timer, settled=false, waits=0;
+      function finish(error,result) {
+        if(settled)return; settled=true; w.clearTimeout(timer); active.delete(bridge);
+        if(error)reject(error);else resolve(result);
+      }
+      function connect() {
+        try {
+          const Bridge=typeof w.WebOSServiceBridge==='function'?w.WebOSServiceBridge:w.PalmServiceBridge;
+          if(typeof Bridge!=='function') {
+            if(key==='read' && waits++<20){timer=w.setTimeout(connect,200);return;}
+            throw Error('No se pudo conectar con la TV');
+          }
+          bridge=new Bridge();active.add(bridge);
+          timer=w.setTimeout(()=>{finish(Error('La TV no respondió'));try {bridge.cancel();}catch(_){}},key==='read'?15000:key==='save'?12000:5500);
+          bridge.onservicecallback=raw=>{
+            if(settled)return;
+            try {const r=JSON.parse(raw);if(!record(r)||r.returnValue!==true)throw Error('La TV no confirmó la operación');finish(null,r);}catch(e){finish(e);}
+          };
+          bridge.call(routes[key],JSON.stringify(payload)); // Never retry a submitted write.
+        }catch(e){finish(e);}
+      }
+      connect();
+    });
+  }
+  if (typeof module === 'object' && module.exports) { module.exports={labels, catalogue, validID, manualID, parsePolicy, transport}; return; }
+  const $ = id => document.getElementById(id), call=transport(window);
+  const views=['general','apps','buttons']; let interactions=0; document.addEventListener('keydown',()=>{interactions++;},true);document.addEventListener('click',()=>{interactions++;},true);
+  let page='general', state=null, busy=false, listing=false, listed=false, apps=[], opener='';
+  function create(tag,txt,cls) { const e=document.createElement(tag); if(txt!=null)e.textContent=txt; if(cls)e.className=cls; return e; }
+  function button(id,text,fn,cls) { const b=create('button',text,cls); b.id=id; b.type='button'; b.addEventListener('click',fn); return b; }
+  function focus(id, alt) {const el=$(id); if(el && el.offsetWidth && !el.disabled){el.focus();return;} const other=$(alt || 'nav-'+page); if(other)other.focus();}
+  const status = text => {$('status').textContent=text;};
+  function showPage(id) { if(views.indexOf(id)<0)return; page=id; views.forEach(v=>{ $('p-'+v).hidden=v!==id; const n=$('nav-'+v); if(v===id)n.setAttribute('aria-current','page'); else n.removeAttribute('aria-current'); }); $('view').scrollTop=0; focus('nav-'+id); if(id==='apps'&&!listed&&!listing)inventory(); }
+  function row(id,title,sub,badge,fn) {const b=button(id,'',fn,'row'); const name=create('span',title,'name'); name.appendChild(create('small',sub,'subline')); b.appendChild(name); b.appendChild(create('span',badge,'badge'));return b;}
+  function render() {
+    const old=document.activeElement && document.activeElement.id;
+    const editable=!!state && !busy; const toggle=$('toggle');toggle.disabled=!editable;
+    toggle.textContent=busy && state?'Guardando…':!state?(busy?'Leyendo…':'Sin confirmar'):state.enabled?'Activado':'Desactivado';if(state){toggle.setAttribute('role','switch');toggle.setAttribute('aria-checked',String(state.enabled));}
+    else {toggle.removeAttribute('role');toggle.removeAttribute('aria-checked');}
+    $('toggle-action').textContent=busy?(state?'Espera a que la TV confirme el cambio.':'Espera mientras se lee el ajuste de la TV.'):
+      !state?'Selecciona «Volver a comprobar» para leer el ajuste.':state.enabled?'Pulsa OK para desactivar la navegación.':'Pulsa OK para activar la navegación.';
+    const exceptions=state && state.excluded;
+    $('scope-summary').textContent=!exceptions?(busy?'Leyendo las excepciones…':'Sin confirmar'):!exceptions.length?'Ninguna aplicación':exceptions.indexOf('com.renjfk.hotaru')!==-1?(exceptions.length===1?'Hotaru':'Hotaru y '+(exceptions.length-1)+' más'):exceptions.length===1?'1 aplicación':exceptions.length+' aplicaciones';
+    $('manual').disabled=!editable; $('reload').disabled=busy;
+    const cat=$('catalog');cat.textContent='';
+    catalogue(apps,state?state.excluded:[]).forEach(a=>{
+      const ex=!!(state && state.excluded.indexOf(a.id)>=0); const elem=row('app-'+a.id,a.title,a.title===a.id?'':a.id,!state?'Sin confirmar':ex?'Controles del juego':'Seguir el ajuste general',()=>changeExcluded(a.id));
+      elem.disabled=!editable; if(state)elem.setAttribute('aria-pressed',String(ex)); cat.appendChild(elem);
+    });
+    const slots=$('slots'),extra=$('extra-list');slots.textContent='';extra.textContent='';
+    for(let n=304;n<=317;n++) {
+      const base=n===305?'OK':n===306?'BACK':''; const a=state && state.bindings[n];
+      const elem=row('slot-'+n,n===305?'×  Cruz':n===306?'○  Círculo':'Código '+n,base?'':'Botón sin identificar',!state?'Sin confirmar':a?labels[a]:base?labels[base]:labels[''],()=>picker(n));
+      elem.disabled=!editable;(base?slots:extra).appendChild(elem);
+    }
+    if(old && (!document.activeElement || document.activeElement===document.body)) focus(old);
+  }
+  let firstRead=true, reread=false;
+  function finishOperation(){
+    busy=false;
+    if(reread && !document.hidden){reread=false;load();return false;}
+    render();return true;
+  }
+  async function load() {
+    if(busy)return;const first=firstRead, at=interactions, from=document.activeElement.id;firstRead=false;
+    busy=true;state=null;render();status('Leyendo el ajuste de la TV…');
+    try {state=parsePolicy(await call('read',{}));status('Ajuste leído de la TV.');}
+    catch(_){status('No se pudo leer el ajuste. Vuelve a comprobarlo.');}
+    if(!finishOperation())return;
+    if(at===interactions && page==='general' && $('shade').hidden && (first || from==='reload'))focus(first && state?'toggle':'reload');
+  }
+  async function save(next,returnTo) {
+    if(busy||!state)return;const at=interactions;busy=true;render();status('Guardando en la TV…');
+    try {
+      const confirmed=parsePolicy(await call('save',next)); const expected=parsePolicy(Object.assign({returnValue:true},next));
+      if(JSON.stringify(confirmed)!==JSON.stringify(expected)) throw Error('La confirmación no coincide');
+      state=confirmed;status('Cambio guardado en la TV.');
+    } catch(e){state=null;status('Guardado no confirmado. Vuelve a comprobar el ajuste en General.');}
+    if(!finishOperation())return;if(at===interactions && $('shade').hidden && page===(returnTo==='toggle'?'general':returnTo.indexOf('slot-')===0?'buttons':'apps')) focus(!state && page==='general'?'reload':returnTo,returnTo.indexOf('app-')===0?'manual':'nav-'+page);
+  }
+  function changeExcluded(id,addOnly) {
+    if(!state || busy || !validID(id))return;const next=parsePolicy(Object.assign({returnValue:true},state));const pos=next.excluded.indexOf(id);
+    if(pos>=0){if(addOnly){status('Este ID ya estaba excluido.');return;}next.excluded.splice(pos,1);}else next.excluded.push(id);
+    save(next,'app-'+id);
+  }
+  async function inventory() {
+    if(listing)return;listing=true;listed=true;$('catalog-state').textContent='Buscando aplicaciones en la TV…';
+    try {
+      let r;try{r=await call('apps',{});if(!Array.isArray(r.apps))throw Error();apps=r.apps;$('catalog-state').textContent='Selecciona una aplicación para cambiar sus controles.';}
+      catch(_){r=await call('points',{});if(!Array.isArray(r.launchPoints))throw Error();apps=r.launchPoints;$('catalog-state').textContent='Aplicaciones del Inicio. Si falta alguna, puedes añadirla manualmente.';}
+    }catch(_){apps=[];$('catalog-state').textContent='No se pudo leer la lista. Puedes añadir una aplicación manualmente.';}
+    listing=false;render();
+  }
+  function dialog(title,id) {opener=id;$('dialog-title').textContent=title;$('dialog-body').textContent='';$('shade').hidden=false;return $('dialog-body');}
+  function closeDialog() {$('shade').hidden=true;focus(opener);}
+  function manual() {const body=dialog('Excluir por ID','manual');const label=create('label','ID exacto de la aplicación');label.htmlFor='app-id';const input=create('input');input.id='app-id';input.type='text';input.maxLength=128;input.spellcheck=false;input.autocomplete='off';input.placeholder='p. ej., com.renjfk.hotaru';
+    const error=create('p','','warning');error.setAttribute('role','alert');[label,input,error].forEach(e=>body.appendChild(e));
+    body.appendChild(button('add-id','Excluir',()=>{if(!manualID(input.value)){error.textContent='Usa 2 a 128 caracteres: minúsculas, números, puntos o guiones. Empieza por letra o número.';input.focus();return;}const id=input.value;closeDialog();changeExcluded(id,true);}));body.appendChild(button('cancel-id','Cancelar',closeDialog));input.focus();
+  }
+  function guide() {const body=dialog('Cómo cambiar los botones','guide');['Elige Cruz o Círculo y selecciona la acción que prefieras. La cruceta siempre sirve para moverte por los menús.','Si eliges «Restaurar», Cruz vuelve a Aceptar y Círculo a Atrás.','Los otros botones aparecen por número porque no se han identificado. No hace falta cambiarlos para usar el perfil.'].forEach(s=>body.appendChild(create('p',s)));body.appendChild(button('close-guide','Entendido',closeDialog));focus('close-guide');}
+  function picker(n) {if(!state||busy)return;const body=dialog(n===305?'Acción de Cruz':n===306?'Acción de Círculo':'Acción del código '+n,'slot-'+n);const current=state.bindings[n] || '';
+    body.appendChild(create('p',n===305||n===306?'Elige qué hará este botón al navegar por la TV.':'Selecciona una acción solo si conoces el número de este botón.'));
+    body.appendChild(button('cancel-choice','Cancelar',closeDialog));
+    Object.keys(labels).forEach(a=>{const b=button('act-'+(a||'none'),a?labels[a]:n===305?'Restaurar: Aceptar':n===306?'Restaurar: Atrás':labels[''],()=>{const next=parsePolicy(Object.assign({returnValue:true},state));if(a)next.bindings[n]=a;else delete next.bindings[n];closeDialog();save(next,'slot-'+n);},'choice');b.setAttribute('aria-pressed',String(a===current));body.appendChild(b);});focus('act-'+(current||'none'));
+  }
+  $('advanced').onclick=()=>{const extra=$('extra-slots');extra.hidden=!extra.hidden;$('advanced').setAttribute('aria-expanded',String(!extra.hidden));$('advanced').textContent=extra.hidden?'Mostrar otros botones':'Ocultar otros botones';};
+  views.forEach(id=>$('nav-'+id).onclick=()=>showPage(id)); $('reload').onclick=load; $('inventory').onclick=inventory; $('manual').onclick=manual; $('guide').onclick=guide;
+  $('toggle').onclick=()=>{if(state&&!busy)save({enabled:!state.enabled,excluded:state.excluded,bindings:state.bindings},'toggle');};
+  function controls(root) {return Array.from(root.querySelectorAll('button:not(:disabled),input:not(:disabled)')).filter(e=>e.offsetWidth>0);}
+  function back(){if(!$('shade').hidden){closeDialog();return;}if(page!=='general'){showPage('general');return;}const system=window.webOSSystem || window.PalmSystem;if(system && typeof system.platformBack==='function')system.platformBack();else window.close();}
+  document.addEventListener('keydown',function(e){
+    const code=e.keyCode, key=e.key, current=document.activeElement,modal=!$('shade').hidden;
+    if(code===461 || key==='Escape' || key==='BrowserBack'){e.preventDefault();if(!e.repeat)back();return;}
+    if(key==='Tab'&&modal){const items=controls($('dialog')),i=items.indexOf(current);if(items.length){e.preventDefault();items[(i+(e.shiftKey?-1:1)+items.length)%items.length].focus();}return;}
+    const k=({37:'Left',38:'Up',39:'Right',40:'Down'})[code] || ({ArrowLeft:'Left',ArrowUp:'Up',ArrowRight:'Right',ArrowDown:'Down'})[key];
+    if((code===13||key==='Enter') && current && current.tagName==='BUTTON') {
+      e.preventDefault();if(!e.repeat && !current.disabled)current.click();return;
+    }
+    if(!k)return;
+    if(current && current.tagName==='INPUT' && (k==='Left'||k==='Right'))return;
+    e.preventDefault();const navbar=!modal && current && current.hasAttribute('data-tab');
+    if(navbar){const i=views.indexOf(current.getAttribute('data-tab'));if(k==='Left'||k==='Right')showPage(views[Math.min(2,Math.max(0,i+(k==='Left'?-1:1)))]);else if(k==='Down'){const body=controls($('p-'+page));if(body.length)body[0].focus();}return;}
+    const group=controls(modal?$('dialog'):$('p-'+page));const i=group.indexOf(current), d=(k==='Up'||k==='Left')?-1:1;
+    if(!modal && i+d<0)focus('nav-'+page);else if(group.length)group[Math.max(0,Math.min(group.length-1,i+d))].focus();
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(!$('shade').hidden)closeDialog();if(busy)reread=true;else{reread=false;load();}if(page==='apps')inventory();});
+  focus('nav-general');load();
+}());
+</script>
+</body></html>

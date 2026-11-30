@@ -1,0 +1,7 @@
+{
+  "name": "org.homebrew.gamepadmapper.service",
+  "version": "0.2.0",
+  "description": "Preferencias locales de Gamepad Mapper for webOS",
+  "private": true,
+  "main": "index.js"
+}

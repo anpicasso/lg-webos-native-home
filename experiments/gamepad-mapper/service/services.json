@@ -1,0 +1,8 @@
+{
+  "id": "org.homebrew.gamepadmapper.service",
+  "description": "Preferencias locales de Gamepad Mapper for webOS",
+  "services": [{"name": "org.homebrew.gamepadmapper.service", "commands": [
+    {"name": "getPolicy", "public": true},
+    {"name": "setPolicy", "public": true}
+  ]}]
+}
