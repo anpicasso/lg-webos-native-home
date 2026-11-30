@@ -2,17 +2,13 @@
 
 Personalización reversible del Home nativo de un televisor LG con root. No instala otro launcher: modifica la presentación de `com.webos.app.home`, conserva sus LaunchPoints y acciones originales y añade políticas no visuales dentro del compositor existente.
 
-[Captura del diseño anterior (octubre de 2026)](docs/images/native-home.png). La navegación actual se describe abajo.
+La navegación y los límites de la implementación se describen abajo. No se incluye una captura de la configuración personal del dispositivo en el árbol actual.
 
 ## Estado y alcance
 
 Implementación probada en LG 50UQ8050PSB, webOS 7.6.0 / webOS 22, firmware 04.60.90, arquitectura aarch64 y Homebrew Channel 0.7.3. No se afirma compatibilidad con otros modelos o versiones. Root y acceso administrativo son prerrequisitos; este repositorio no obtiene root ni incluye un exploit.
 
 Se publica el código, las modificaciones reproducibles, las pruebas y la documentación. Se excluyen claves, credenciales, registros privados, ajustes de red, cuentas, respaldos completos, binarios y copias completas del firmware de LG. Los originales necesarios para reconstruir la interfaz deben obtenerse legalmente del propio dispositivo.
-
-## Trabajo pausado: DualSense / Gamepad Mapper
-
-El avance de Gamepad Mapper está archivado en [experiments/gamepad-mapper](experiments/gamepad-mapper/README.md), sin integrarlo al Home ni al arranque. El 30 de noviembre de 2026, a petición del propietario, se retiraron de la TV la app, su servicio y su motor. Hotaru y el emparejamiento del DualSense se conservaron. La navegación con DS5 no quedó operativa; el archivo conserva fuentes, pruebas y el bloqueo real para una posible continuación, no una versión final.
 
 ## Funciones
 
@@ -56,7 +52,7 @@ Las pruebas emplean fixtures sintéticos identificados como tales. No contienen 
 
 Conserva fuera del repositorio una copia de los ocho originales QML/JS del firmware indicado, manteniendo la estructura bajo `qml/`. No copies archivos ya cubiertos por un bind mount como si fueran originales. Consulta [home/README.md](home/README.md) para el comando exacto, la validación de hashes y la generación de los ocho overrides.
 
-El fondo es un recurso local externo: usa una imagen propia o con permiso, en la ruta que exige el payload. No se distribuye el archivo de fondo como recurso reutilizable. La captura del README sólo documenta la implementación.
+El fondo es un recurso local externo: usa una imagen propia o con permiso, en la ruta que exige el payload. No se distribuye el archivo de fondo como recurso reutilizable ni una captura de la configuración personal.
 
 Los productos generados son privados y están ignorados por Git. No ejecutes scripts históricos de otras fases sobre una instalación existente.
 

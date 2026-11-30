@@ -4,7 +4,7 @@ El proyecto reúne modificaciones de presentación y control desarrolladas para 
 
 No se distribuyen imágenes de firmware, ejecutables ni copias completas de los archivos de LG. Los deltas de Home requieren originales del dispositivo y hashes exactos; las partes no modificadas no se incluyen como archivos fuente completos. Los fixtures de pruebas son sintéticos y no son dumps del televisor.
 
-Los nombres, logotipos y aplicaciones de terceros pertenecen a sus respectivos titulares. La captura de Home documenta el resultado; la imagen de fondo no se publica como asset reutilizable.
+Los nombres, logotipos y aplicaciones de terceros pertenecen a sus respectivos titulares. No se incluye una captura del dispositivo en el árbol actual ni se publica la imagen de fondo como asset reutilizable.
 
 No se ha seleccionado todavía una licencia general de reutilización para el código de este repositorio. No atribuyas una licencia MIT, GPL u otra a archivos o dependencias sin verificar su procedencia y la elección del titular.
 
