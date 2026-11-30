@@ -182,19 +182,28 @@ class Controller:
                             for t in ALLOWED if m['target'] not in ('/', '/usr')),
                     'Unexpected Home/ancestor mount: ' + m['target'])
 
-    def begin_preload(self):
+    def read_preload(self):
         previous = self.ops.preload()
         require(type(previous) is bool, 'Home runtime preload value missing')
+        return previous
+
+    def pending_preload(self):
         saved = self.journal.get('preload')
         if saved and saved['pending'] and saved['bootId'] == self.ops.boot_id:
+            return saved
+        return None
+
+    def begin_preload(self, previous):
+        saved = self.pending_preload()
+        if saved:
             previous = saved['original']
         self.journal['preload'] = dict(original=previous, bootId=self.ops.boot_id, pending=True)
         self.intent('preload-disable')
         self.ops.set_preload(False)
 
     def restore_preload(self):
-        saved = self.journal.get('preload')
-        if not saved or not saved['pending'] or saved['bootId'] != self.ops.boot_id:
+        saved = self.pending_preload()
+        if not saved:
             return
         # Even a failed journal write must not prevent restoring a durable pending intent.
         journal_error = None
@@ -237,7 +246,18 @@ class Controller:
         self.load()
         previous = self.foreground_or_unknown()
         try:
-            self.begin_preload()
+            initial_preload = self.read_preload()
+        except Exception:
+            # A fresh read failure needs no rollback. An interrupted same-boot
+            # operation may have left a partial bind set: keep its policy pending
+            # unless owned cleanup and the final mount-table check both succeed.
+            if self.pending_preload():
+                self.remove_owned()
+                self.assert_no_overrides()
+                self.restore_preload()
+            raise
+        try:
+            self.begin_preload(initial_preload)
             manifest = validate_manifest(self.ops.load_manifest(), staging)
             sources = {e['source']: self.ops.inspect(e['source']) for e in manifest}
             for e in manifest:
@@ -294,7 +314,7 @@ class Controller:
         self.disable()
         previous = self.foreground_or_unknown()
         try:
-            self.begin_preload()
+            self.begin_preload(self.read_preload())
             self.remove_owned()
             self.assert_no_overrides()
             self.restart(previous, background)
@@ -428,14 +448,14 @@ class LinuxOps:
     def load_journal(self): return self.read_json(ROOT + '/home-mounts.json', optional=True)
     def save_journal(self, data): self.write_json(ROOT + '/home-mounts.json', data)
 
-    def command(self, args, timeout=8):
+    def command(self, args, timeout: float=8):
         result = subprocess.run(args, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                 stderr=subprocess.PIPE, universal_newlines=True, timeout=timeout,
                                 env=dict(os.environ, PATH='/usr/sbin:/usr/bin:/sbin:/bin'))
         require(result.returncode == 0, 'Command failed: %r: %s' % (args, result.stderr))
         return result.stdout
 
-    def luna(self, method, payload, timeout=5):
+    def luna(self, method, payload, timeout: float=5):
         result = json.loads(self.command(['luna-send', '-n', '1', 'luna://' + method,
                                         json.dumps(payload, separators=(',', ':'))], timeout=timeout))
         require(result.get('returnValue') is True, 'LS2 failure: ' + repr(result))
@@ -444,9 +464,12 @@ class LinuxOps:
     def foreground(self):
         return self.luna('com.webos.applicationManager/getForegroundAppInfo', {}).get('appId')
 
-    def preload(self):
-        response = self.luna('com.webos.service.preloadmanager/getPreloadPolicy', {})
-        homes = [a for a in response.get('applications', []) if a.get('id') == HOME]
+    def preload(self, timeout: float=5):
+        response = self.luna('com.webos.service.preloadmanager/getPreloadPolicy', {}, timeout=timeout)
+        apps = response.get('applications')
+        require(isinstance(apps, list) and all(isinstance(a, dict) for a in apps),
+                'Incomplete preload application list')
+        homes = [a for a in apps if a.get('id') == HOME]
         require(len(homes) == 1 and type(homes[0].get('isEnabled')) is bool, 'Invalid Home preload response')
         return homes[0]['isEnabled']
 
@@ -524,11 +547,13 @@ class LinuxOps:
         while time.monotonic() < deadline:
             if not os.path.lexists('/tmp/criu_restoring'):
                 try:
-                    for method in ('com.webos.applicationManager/getForegroundAppInfo',
-                                   'com.webos.service.preloadmanager/getPreloadPolicy'):
-                        remaining = deadline - time.monotonic()
-                        if remaining <= 0: raise TimeoutError('Readiness deadline')
-                        self.luna(method, {}, timeout=min(1.5, remaining))
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0: raise TimeoutError('Readiness deadline')
+                    self.luna('com.webos.applicationManager/getForegroundAppInfo', {},
+                              timeout=min(1.5, remaining))
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0: raise TimeoutError('Readiness deadline')
+                    self.preload(timeout=min(1.5, remaining))
                     return
                 except (ValueError, OSError, subprocess.SubprocessError, TimeoutError) as exc:
                     last = str(exc)

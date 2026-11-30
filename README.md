@@ -2,7 +2,7 @@
 
 Personalización reversible del Home nativo de un televisor LG con root. No instala otro launcher: modifica la presentación de `com.webos.app.home`, conserva sus LaunchPoints y acciones originales y añade políticas no visuales dentro del compositor existente.
 
-![Home personalizado](docs/images/native-home.png)
+[Captura del diseño anterior (octubre de 2026)](docs/images/native-home.png). La navegación actual se describe abajo.
 
 ## Estado y alcance
 
@@ -15,11 +15,13 @@ Se publica el código, las modificaciones reproducibles, las pruebas y la docume
 - El mismo Home nativo, sin anuncios/categorías ni un dashboard alternativo.
 - Paisaje local estático, cuadrícula de seis columnas e iconos de 208 px.
 - Lateral: Buscar, TV, HDMI 1/2/3, AirPlay, USB sólo cuando existe almacenamiento real, ThinQ y Ajustes al final.
-- Once favoritas y «Todas las apps» como duodécima tarjeta. Catálogo ampliado sin modificar el modelo nativo.
-- Orden: Crunchyroll, Netflix, YouTube, Stremio, Prime Video, Moonfin, Disney+, Apple TV, Moonlight, Homebrew Channel y Bili.
+- **Orden de las apps:** lo decide «Editar apps», el editor nativo de LG. El Home omite las entradas ocultas sin dejar huecos y no cambia el orden de las demás.
+- **Vista compacta:** hasta doce apps reales en dos filas. La flecha centrada indica que hay más. Pulsa ↓ desde la segunda fila para ampliar sin perder el paisaje. Se muestran tantas filas completas como quepan; si hay más, la cuadrícula se desplaza por filas y aparece una barra a la derecha.
+- **Volver:** Atrás desde cualquier fila ampliada, o ↑ cuando ya estás en la primera fila, compacta el Home. Atrás dentro del editor conserva su función nativa. En la primera fila compacta, ↑ desde las columnas 1–2 lleva a Buscar y desde las columnas 3–6 a «Editar apps».
 - Reloj sin caja: hora/minutos de 152,5 px, segundos de 61 px arriba, color `#ADC4CE` y celdas fijas por dígito. Sólo se actualiza mientras Home está visible.
 - Google Assistant alterna el puntero. Apagado por defecto al iniciar/reanudar, sin caducidad tras activarlo manualmente. MOVIES abre Crunchyroll.
 - Ocho overrides readonly con validación de hashes, propiedad, inode y montaje; recuperación acotada.
+- El arranque espera una política de precarga válida para Home. Una respuesta incompleta antes de modificar nada no deja la personalización desactivada permanentemente; los fallos de integridad siguen teniendo recuperación.
 - Un gate no visual evita presentar una ventana Home anterior hasta verificar los overrides y la marca de esa ventana.
 
 TV, entradas, imagen/sonido, CEC/ARC, AirPlay, ThinQ/HomeKit, tienda y motores compartidos quedan fuera del alcance de cualquier eliminación indiscriminada. Ocultar una app no significa desinstalarla. No se incluyen ROMs, BIOS ni datos de aplicaciones.
@@ -55,6 +57,8 @@ El fondo es un recurso local externo: usa una imagen propia o con permiso, en la
 Los productos generados son privados y están ignorados por Git. No ejecutes scripts históricos de otras fases sobre una instalación existente.
 
 ## Instalación y recuperación
+
+Los [tres catálogos opcionales de Homebrew Channel](docs/homebrew-catalogs.md) se añaden desde la propia app. Son independientes del Home y del mando.
 
 No existe un instalador universal de un solo comando. [docs/deployment.md](docs/deployment.md) explica los prerrequisitos, el staging manual, el orden de instalación y los puntos de recuperación. Debe revisarse el código antes de ejecutar cualquier operación como root.
 

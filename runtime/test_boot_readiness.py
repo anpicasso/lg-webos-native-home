@@ -11,7 +11,7 @@ class BootReadinessTests(unittest.TestCase):
   ops=object.__new__(n.LinuxOps);clock=[0.0]
   def luna(method,payload,timeout):
    if 'preloadmanager' in method and clock[0]<15:raise TimeoutError('controller still starting')
-   return {'returnValue':True}
+   return {'returnValue':True,'applications':[{'id':n.HOME,'isEnabled':True}]}
   def sleep(t):clock[0]+=t
   with patch.object(n.time,'monotonic',side_effect=lambda:clock[0]),patch.object(n.time,'sleep',side_effect=sleep),patch.object(n.os.path,'lexists',return_value=False),patch.object(ops,'luna',side_effect=luna):
    ready=False

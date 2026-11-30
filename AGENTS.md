@@ -23,7 +23,7 @@ Separar pruebas sintéticas, análisis estático, QML compilado, eventos inyecta
 
 - Ocho targets exactos y hashes conocidos; rechazar firmware desconocido. Originales del dispositivo fuera de Git.
 - Conservar LaunchPoints, objetos `doLaunch`, índices fuente, editor, accesibilidad, foco y navegación nativa.
-- Cuadrícula plana, seis columnas, once apps y «Todas las apps» en posición12. Orden explícito del README, no frecuencia de uso; herramientas Apps/Media/Web al final.
+- Cuadrícula de seis columnas en el orden del editor nativo, sin huecos ni prioridades fijas. Compacta: hasta doce apps reales. Abajo desde la segunda fila amplía si hay más. Atrás o Arriba desde la primera fila ampliada compactan. En la primera fila compacta, Arriba desde las columnas 1–2 lleva a Buscar; desde la 3–6, a «Editar apps». No sustituir el editor de LG.
 - ThinQ sólo lateral con objeto nativo; Ajustes último. USB sólo con almacenamiento real, no por existir un puerto físico.
 - Reloj sin tarjeta, color `#ADC4CE`, slots fijos por carácter y segundos arriba. No depender de anchos proporcionales. Actualizar sólo con Home visible/activo, fuera de editor/Recents.
 

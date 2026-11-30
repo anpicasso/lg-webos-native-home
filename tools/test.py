@@ -17,6 +17,7 @@ def commands():
         ('remote-python',ROOT/'remote',py+['-p','tests_*.py']),
         ('remote-javascript',ROOT/'remote',[node,'--test','--test-reporter=dot','tests-remote-core.cjs','tests-remote-controller.cjs','tests-remote-loader.cjs']),
         ('home',ROOT/'home',[sys.executable,'-B','-m','unittest','discover','-s','tests','-p','test*.py']),
+        ('home-javascript',ROOT/'home',[node,'--test','--test-reporter=spec','tests/grid.test.cjs']),
         ('publication-tools',ROOT/'tools',py+['-p','test_*.py']),
     ]
 def run_all(run=subprocess.run):

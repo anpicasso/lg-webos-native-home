@@ -8,7 +8,8 @@ m=importlib.util.module_from_spec(spec)
 if P.exists():spec.loader.exec_module(m)
 class RunnerTests(unittest.TestCase):
     def test_plan_contains_all_suites_and_only_offline_executables(self):
-        plan=m.commands();self.assertEqual(len(plan),8)
+        plan=m.commands();self.assertEqual(len(plan),9)
+        self.assertIn('tests/grid.test.cjs',next(cmd for name,_,cmd in plan if name=='home-javascript'))
         self.assertEqual({str(p[1].relative_to(m.ROOT)) for p in plan},{'runtime','gate','remote','home','tools'})
         for _,_,cmd in plan:self.assertNotIn('ssh',cmd);self.assertNotIn('luna-send',cmd)
     def test_nested_home_tests_are_discovered(self):
